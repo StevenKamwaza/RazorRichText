@@ -1,1 +1,1 @@
-# RazorRichText
+# RazorRichText Package
