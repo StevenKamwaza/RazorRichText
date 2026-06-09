@@ -26,8 +26,10 @@ jobs:
 
     - name: Pack Project
       # Extracts the version number directly from the Git tag (strips the 'v' prefix)
-      run: dotnet pack --configuration Release --no-build --output ./nupkg -p:PackageVersion=${{ github.ref_name }}
+      run: |
+        VERSION="${{ github.ref_name }}"
+        VERSION="${VERSION#v}"
+        dotnet pack --configuration Release --no-build --output ./nupkg -p:PackageVersion="$VERSION"
 
     - name: Publish to NuGet
-      # Change the --source URL if you are publishing to GitHub Packages instead
       run: dotnet nuget push ./nupkg/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
