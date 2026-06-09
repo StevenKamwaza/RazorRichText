@@ -1,35 +1,36 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Authors>Steven Kamwaza</Authors>
+    <PackageId>RazorRichText</PackageId>
+    <Description>A full-featured, drop-in rich text editor for ASP.NET Core Razor views based on Quill.js with automatic HTML sanitization</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/StevenKamwaza/RazorRichText</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/StevenKamwaza/RazorRichText</PackageProjectUrl>
+    <PackageTags>asp.net;aspnetcore;mvc;razor;richtext;wysiwyg;quill;editor</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
 
-    <PropertyGroup>
-        <Version>1.0.0</Version>
-        <Authors>Steven Kamwaza</Authors>
-        <PackageId>RazorRichText</PackageId>
-        <Description>A full-featured, drop-in rich text editor for ASP.NET Core Razor views based on Quill.js with automatic HTML sanitization</Description>
-        <PackageLicenseExpression>MIT</PackageLicenseExpression>
-        <RepositoryUrl>https://github.com/StevenKamwaza/RazorRichText</RepositoryUrl>
-        <PackageProjectUrl>https://github.com/StevenKamwaza/RazorRichText</PackageProjectUrl>
-        <PackageTags>asp.net;aspnetcore;mvc;razor;richtext;wysiwyg;quill;editor</PackageTags>
-        <PackageReadmeFile>README.md</PackageReadmeFile> 
-    </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
 
-    <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-    </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
+    <PackageReference Include="HtmlSanitizer" Version="9.0.892" />
+    <PackageReference Include="Markdig" Version="1.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.TagHelpers" Version="2.3.10" />
+    <PackageReference Include="Microsoft.AspNetCore.Razor" Version="2.3.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.8" />
+    <PackageReference
+      Include="Microsoft.Extensions.Options.ConfigurationExtensions"
+      Version="10.0.8"
+    />
+  </ItemGroup>
 
-    <ItemGroup>
-        <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
-        <PackageReference Include="HtmlSanitizer" Version="9.0.892" />
-        <PackageReference Include="Markdig" Version="1.2.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Mvc.TagHelpers" Version="2.3.10" />
-        <PackageReference Include="Microsoft.AspNetCore.Razor" Version="2.3.0" />
-        <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.8" />
-        <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.8" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <None Include="README.md" Pack="true" PackagePath="/" />
-    </ItemGroup>
-
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>
