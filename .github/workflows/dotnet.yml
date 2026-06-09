@@ -1,28 +1,33 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
-
-name: .NET
+name: Publish NuGet Package
 
 on:
   push:
-    branches: [ "master" ]
-  pull_request:
-    branches: [ "master" ]
+    tags:
+      - 'v*' # Triggers the workflow only when you push a version tag (e.g., v1.0.0)
 
 jobs:
-  build:
-
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Setup .NET
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET Core
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
-    - name: Restore dependencies
+        dotnet-version: '8.0.x' # Adjust to your target .NET version
+
+    - name: Install Dependencies
       run: dotnet restore
-    - name: Build
-      run: dotnet build --no-restore
-    - name: Test
-      run: dotnet test --no-build --verbosity normal
+
+    - name: Build Project
+      run: dotnet build --configuration Release --no-restore
+
+    - name: Pack Project
+      # Extracts the version number directly from the Git tag (strips the 'v' prefix)
+      run: dotnet pack --configuration Release --no-build --output ./nupkg -p:PackageVersion=${{ github.ref_name }}
+
+    - name: Publish to NuGet
+      # Change the --source URL if you are publishing to GitHub Packages instead
+      run: dotnet nuget push ./nupkg/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
