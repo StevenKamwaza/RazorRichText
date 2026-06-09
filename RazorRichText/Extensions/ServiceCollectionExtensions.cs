@@ -49,7 +49,7 @@ namespace RazorRichText.Extensions
     /// </summary>
     public static class ServiceCollectionExtensions
     {
-        // ─── Public overloads ─────────────────────────────────────────────────
+        //  Public overloads 
 
         /// <summary>
         /// Registers all RazorRichText services with framework defaults.
@@ -217,7 +217,7 @@ namespace RazorRichText.Extensions
             return services;
         }
 
-        // ─── Private helpers ──────────────────────────────────────────────────
+        //  Private helpers 
 
         /// <summary>
         /// Registers all library services into the DI container using <c>TryAdd*</c>

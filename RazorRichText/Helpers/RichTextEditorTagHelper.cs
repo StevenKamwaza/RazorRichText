@@ -1,11 +1,11 @@
-﻿using Microsoft.AspNetCore.Razor.TagHelpers;
-using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.Options;
-using RazorRichText.Services;
 using RazorRichText.Configuration;
 using RazorRichText.Models;
+using RazorRichText.Services;
+using System.Text.RegularExpressions;
 
 namespace RazorRichText.Helpers
 {
@@ -29,7 +29,7 @@ namespace RazorRichText.Helpers
     [HtmlTargetElement("rich-text-editor")]
     public sealed class RichTextEditorTagHelper : TagHelper
     {
-        // ── Private dependencies ──────────────────────────────────────────────────
+        //  Private dependencies 
 
         private readonly IEditorRenderService _renderService;
         private readonly RichTextGlobalOptions _globalOptions;
@@ -38,7 +38,7 @@ namespace RazorRichText.Helpers
         private static readonly Regex InvalidIdCharsRegex =
             new(@"[^a-zA-Z0-9_]", RegexOptions.Compiled);
 
-        // ── asp-for model binding ─────────────────────────────────────────────────
+        //  asp-for model binding 
 
         /// <summary>
         /// Binds the editor to a model property using a strongly-typed expression.
@@ -49,7 +49,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("asp-for")]
         public ModelExpression? For { get; set; }
 
-        // ── Identity ──────────────────────────────────────────────────────────────
+        //  Identity 
 
         /// <summary>
         /// Explicit HTML <c>id</c> for the editor wrapper element.
@@ -58,7 +58,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-id")]
         public string? EditorId { get; set; }
 
-        // ── Appearance ────────────────────────────────────────────────────────────
+        //  Appearance 
 
         /// <summary>
         /// Placeholder text shown when the editor is empty.
@@ -112,7 +112,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-css-class")]
         public string? CssClass { get; set; }
 
-        // ── Behaviour ─────────────────────────────────────────────────────────────
+        //  Behaviour 
 
         /// <summary>
         /// Output format written to the hidden input on each change.
@@ -134,7 +134,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-spellcheck")]
         public bool? SpellCheck { get; set; }
 
-        // ── Validation ────────────────────────────────────────────────────────────
+        //  Validation 
 
         /// <summary>
         /// Adds the HTML5 <c>required</c> attribute to the hidden input.
@@ -144,7 +144,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-required")]
         public bool? Required { get; set; }
 
-        // ── Image upload ──────────────────────────────────────────────────────────
+        //  Image upload 
 
         /// <summary>
         /// When <c>true</c> clicking the image toolbar button opens a file-picker
@@ -162,7 +162,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-image-url")]
         public string? ImageUploadUrl { get; set; }
 
-        // ── Auto-save ─────────────────────────────────────────────────────────────
+        //  Auto-save 
 
         /// <summary>
         /// When <c>true</c>, periodically saves editor content to <c>localStorage</c>
@@ -179,7 +179,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-autosave-interval")]
         public int? AutoSaveIntervalMs { get; set; }
 
-        // ── JavaScript callbacks ──────────────────────────────────────────────────
+        //  JavaScript callbacks 
 
         /// <summary>
         /// Name of a globally-scoped JavaScript function called on every content change.
@@ -195,7 +195,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-onready")]
         public string? OnReadyCallback { get; set; }
 
-        // ── Miscellaneous ─────────────────────────────────────────────────────────
+        //  Miscellaneous 
 
         /// <summary>
         /// BCP-47 locale code for future localisation support. Default: <c>"en"</c>.
@@ -203,7 +203,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-locale")]
         public string? Locale { get; set; }
 
-        // ── Infrastructure ────────────────────────────────────────────────────────
+        //  Infrastructure 
 
         /// <summary>
         /// The current view context — injected by the Razor runtime.
@@ -213,7 +213,7 @@ namespace RazorRichText.Helpers
         [HtmlAttributeNotBound]
         public ViewContext ViewContext { get; set; } = default!;
 
-        // ── Constructor ───────────────────────────────────────────────────────────
+        //  Constructor 
 
         /// <summary>
         /// Creates a new instance of <see cref="RichTextEditorTagHelper"/>.
@@ -229,7 +229,7 @@ namespace RazorRichText.Helpers
             _globalOptions = globalOptions.Value;
         }
 
-        // ── TagHelper lifecycle ───────────────────────────────────────────────────
+        //  TagHelper lifecycle 
 
         /// <inheritdoc />
         /// <remarks>
@@ -250,7 +250,7 @@ namespace RazorRichText.Helpers
             output.PostElement.AppendHtml(html);  // inject rendered markup after the (now empty) element
         }
 
-        // ── Private helpers ───────────────────────────────────────────────────────
+        //  Private helpers 
 
         /// <summary>
         /// Merges TagHelper attribute values with global defaults into a single
@@ -263,7 +263,8 @@ namespace RazorRichText.Helpers
                 ?? EditorId
                 ?? $"rte_{Guid.NewGuid():N}";
 
-            var initialValue = For?.Model as string;
+            // ToString() handles any object model value; For?.Model is object? typed
+            var initialValue = For?.Model?.ToString();
 
             // Build a clean HTML-id-safe identifier from the logical name
             var safeId = EditorId ?? $"rte_{SanitizeForId(logicalName)}";
@@ -319,5 +320,4 @@ namespace RazorRichText.Helpers
         private static string SanitizeForId(string name)
             => InvalidIdCharsRegex.Replace(name, "_");
     }
-
 }

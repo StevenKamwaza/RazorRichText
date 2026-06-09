@@ -17,7 +17,7 @@ namespace RazorRichText.Configuration
     /// </remarks>
     public sealed class RichTextGlobalOptions
     {
-        // ── Default appearance ────────────────────────────────────────────────
+        //  Default appearance 
 
         /// <summary>
         /// Default visual theme applied to every editor instance that does not
@@ -60,7 +60,7 @@ namespace RazorRichText.Configuration
         /// </summary>
         public ContentFormat DefaultOutputFormat { get; set; } = ContentFormat.Html;
 
-        // ── Sanitization ──────────────────────────────────────────────────────
+        //  Sanitization 
 
         /// <summary>
         /// When <c>true</c> (the default) the <see cref="Services.RichTextModelBinder"/>
@@ -75,26 +75,26 @@ namespace RazorRichText.Configuration
         /// Add or remove entries to tighten or relax the policy for your application.
         /// </summary>
         public IList<string> AllowedTags { get; set; } = new List<string>
-    {
-        // Block elements
-        "p", "div", "section", "article",
-        // Headings
-        "h1", "h2", "h3", "h4", "h5", "h6",
-        // Inline formatting
-        "strong", "b", "em", "i", "u", "s", "del", "ins", "mark", "sub", "sup",
-        // Code
-        "code", "pre", "kbd", "samp",
-        // Lists
-        "ul", "ol", "li",
-        // Quotes & separators
-        "blockquote", "hr", "br",
-        // Media & links
-        "a", "img", "figure", "figcaption",
-        // Tables
-        "table", "thead", "tbody", "tfoot", "tr", "th", "td", "caption",
-        // Misc
-        "span"
-    };
+        {
+            // Block elements
+            "p", "div", "section", "article",
+            // Headings
+            "h1", "h2", "h3", "h4", "h5", "h6",
+            // Inline formatting
+            "strong", "b", "em", "i", "u", "s", "del", "ins", "mark", "sub", "sup",
+            // Code
+            "code", "pre", "kbd", "samp",
+            // Lists
+            "ul", "ol", "li",
+            // Quotes & separators
+            "blockquote", "hr", "br",
+            // Media & links
+            "a", "img", "figure", "figcaption",
+            // Tables
+            "table", "thead", "tbody", "tfoot", "tr", "th", "td", "caption",
+            // Misc
+            "span"
+        };
 
         /// <summary>
         /// The set of HTML attribute names that are permitted after server-side sanitization.
@@ -102,24 +102,24 @@ namespace RazorRichText.Configuration
         /// The wildcard syntax <c>"data-*"</c> permits all <c>data-</c> prefixed attributes.
         /// </summary>
         public IList<string> AllowedAttributes { get; set; } = new List<string>
-    {
-        // Links / media
-        "href", "src", "srcset", "alt", "title",
-        // Dimensions
-        "width", "height",
-        // Link behaviour
-        "target", "rel",
-        // Table layout
-        "colspan", "rowspan", "scope",
-        // Styling (CSS properties within style are further filtered by AllowedCssProperties)
-        "style",
-        // Accessibility
-        "lang", "dir", "aria-label", "aria-describedby", "role",
-        // Custom data attributes (wildcard)
-        "data-*",
-        // CSS class (for syntax highlighting etc.)
-        "class"
-    };
+        {
+            // Links / media
+            "href", "src", "srcset", "alt", "title",
+            // Dimensions
+            "width", "height",
+            // Link behaviour
+            "target", "rel",
+            // Table layout
+            "colspan", "rowspan", "scope",
+            // Styling (CSS properties within style are further filtered by AllowedCssProperties)
+            "style",
+            // Accessibility
+            "lang", "dir", "aria-label", "aria-describedby", "role",
+            // Custom data attributes (wildcard)
+            "data-*",
+            // CSS class (for syntax highlighting etc.)
+            "class"
+        };
 
         /// <summary>
         /// CSS property names permitted inside <c>style</c> attributes after sanitization.
@@ -127,18 +127,18 @@ namespace RazorRichText.Configuration
         /// is in <see cref="AllowedAttributes"/>.
         /// </summary>
         public IList<string> AllowedCssProperties { get; set; } = new List<string>
-    {
-        "color", "background-color",
-        "font-size", "font-weight", "font-style", "font-family",
-        "text-align", "text-decoration", "text-indent",
-        "line-height", "letter-spacing",
-        "margin", "margin-top", "margin-bottom", "margin-left", "margin-right",
-        "padding", "padding-top", "padding-bottom", "padding-left", "padding-right",
-        "border", "border-color", "border-radius", "border-style", "border-width",
-        "width", "max-width", "height",
-        "list-style-type",
-        "vertical-align"
-    };
+        {
+            "color", "background-color",
+            "font-size", "font-weight", "font-style", "font-family",
+            "text-align", "text-decoration", "text-indent",
+            "line-height", "letter-spacing",
+            "margin", "margin-top", "margin-bottom", "margin-left", "margin-right",
+            "padding", "padding-top", "padding-bottom", "padding-left", "padding-right",
+            "border", "border-color", "border-radius", "border-style", "border-width",
+            "width", "max-width", "height",
+            "list-style-type",
+            "vertical-align"
+        };
 
         /// <summary>
         /// When <c>true</c> (the default) Microsoft Word paste artefacts
@@ -155,7 +155,7 @@ namespace RazorRichText.Configuration
         /// </summary>
         public int MaxContentLength { get; set; } = 0;
 
-        // ── Assets ────────────────────────────────────────────────────────────
+        //  Assets 
 
         /// <summary>
         /// When <c>true</c> (the default) the library automatically injects

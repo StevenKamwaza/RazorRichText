@@ -27,7 +27,7 @@ namespace RazorRichText.Helpers
         private static readonly Regex InvalidIdCharsRegex =
             new(@"[^a-zA-Z0-9_]", RegexOptions.Compiled);
 
-        // ─── Editor rendering ─────────────────────────────────────────────────────
+        //  Editor rendering 
 
         /// <summary>
         /// Renders a rich text editor using a fluent options-builder callback.
@@ -140,7 +140,7 @@ namespace RazorRichText.Helpers
             return new HtmlString(renderService.Render(opts, html.ViewContext));
         }
 
-        // ─── Read-only content display ────────────────────────────────────────────
+        //  Read-only content display 
 
         /// <summary>
         /// Renders a read-only <c>&lt;div&gt;</c> containing sanitised rich text HTML.
@@ -185,7 +185,7 @@ namespace RazorRichText.Helpers
             return new HtmlString($"""<div class="{cls}">{content}</div>""");
         }
 
-        // ─── Page asset rendering ─────────────────────────────────────────────────
+        //  Page asset rendering 
 
         /// <summary>
         /// Renders the Quill CSS <c>&lt;link&gt;</c> and JS <c>&lt;script&gt;</c> tags
@@ -236,7 +236,7 @@ namespace RazorRichText.Helpers
             return new HtmlString(renderService.RenderPageAssets(theme, toolbarStyle));
         }
 
-        // ─── Private helpers ──────────────────────────────────────────────────────
+        //  Private helpers 
 
         /// <summary>
         /// Resolves the <see cref="IEditorRenderService"/> from the request's DI container.

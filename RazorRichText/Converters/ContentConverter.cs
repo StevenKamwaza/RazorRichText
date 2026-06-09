@@ -7,66 +7,6 @@ namespace RazorRichText.Converters
 {
 
     /// <summary>
-    /// Converts rich text content between <see cref="ContentFormat"/> formats.
-    /// </summary>
-    /// <remarks>
-    /// All conversions are one-way transformations; round-tripping (e.g. HTML → Markdown → HTML)
-    /// may result in minor formatting differences because HTML is richer than CommonMark Markdown.
-    /// </remarks>
-    public interface IContentConverter
-    {
-        /// <summary>
-        /// Converts an HTML string to CommonMark-compatible Markdown.
-        /// </summary>
-        /// <param name="html">HTML input. May be <c>null</c> or empty.</param>
-        /// <returns>A <see cref="ConversionResult"/> with the Markdown string on success.</returns>
-        ConversionResult HtmlToMarkdown(string? html);
-
-        /// <summary>
-        /// Converts a Markdown string to HTML using the Markdig extended CommonMark pipeline.
-        /// </summary>
-        /// <param name="markdown">Markdown input. May be <c>null</c> or empty.</param>
-        /// <returns>A <see cref="ConversionResult"/> with the HTML string on success.</returns>
-        ConversionResult MarkdownToHtml(string? markdown);
-
-        /// <summary>
-        /// Strips all HTML tags from <paramref name="html"/> and returns plain text
-        /// with HTML entities decoded and sensible line breaks inserted at block elements.
-        /// </summary>
-        /// <param name="html">HTML input. May be <c>null</c> or empty.</param>
-        /// <returns>A <see cref="ConversionResult"/> with the plain-text string on success.</returns>
-        ConversionResult HtmlToPlainText(string? html);
-
-        /// <summary>
-        /// Converts content from one <see cref="ContentFormat"/> to another.
-        /// </summary>
-        /// <param name="content">Source content string.</param>
-        /// <param name="from">Format of <paramref name="content"/>.</param>
-        /// <param name="to">Target format.</param>
-        /// <returns>A <see cref="ConversionResult"/> with the converted content on success.</returns>
-        ConversionResult Convert(string? content, ContentFormat from, ContentFormat to);
-
-        /// <summary>
-        /// Extracts a plain-text excerpt from an HTML string, truncated at a word boundary.
-        /// Suitable for SEO meta-descriptions, search result previews, and feed summaries.
-        /// </summary>
-        /// <param name="html">HTML to extract from. May be <c>null</c> or empty.</param>
-        /// <param name="maxLength">
-        /// Maximum length of the returned excerpt in characters (default 160).
-        /// An ellipsis character is appended when truncation occurs.
-        /// </param>
-        /// <returns>Plain-text excerpt, at most <paramref name="maxLength"/> characters long.</returns>
-        string GetExcerpt(string? html, int maxLength = 160);
-
-        /// <summary>
-        /// Counts the number of words in an HTML string by stripping tags first.
-        /// </summary>
-        /// <param name="html">HTML input. May be <c>null</c> or empty.</param>
-        /// <returns>Word count as a non-negative integer.</returns>
-        int CountWords(string? html);
-    }
-
-    /// <summary>
     /// Default implementation of <see cref="IContentConverter"/>.
     /// Registered as a transient service by <see cref="Extensions.ServiceCollectionExtensions.AddRazorRichText(Microsoft.Extensions.DependencyInjection.IServiceCollection)"/>.
     /// </summary>
@@ -93,7 +33,7 @@ namespace RazorRichText.Converters
         "hr", "br"
     };
 
-        // ─── Public API ───────────────────────────────────────────────────────────
+        //  Public API 
 
         /// <inheritdoc />
         public ConversionResult HtmlToMarkdown(string? html)
@@ -207,7 +147,7 @@ namespace RazorRichText.Converters
             return text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
         }
 
-        // ─── Private: plain-text extraction ──────────────────────────────────────
+        //  Private: plain-text extraction 
 
         /// <summary>
         /// Recursively walks the HTML node tree and builds a plain-text string,
@@ -261,7 +201,7 @@ namespace RazorRichText.Converters
             }
         }
 
-        // ─── Private: HTML → Markdown conversion ─────────────────────────────────
+        //  Private: HTML → Markdown conversion 
 
         /// <summary>
         /// Parses <paramref name="html"/> with HtmlAgilityPack and walks the node tree,
@@ -316,7 +256,7 @@ namespace RazorRichText.Converters
         {
             switch (node.Name.ToLowerInvariant())
             {
-                // ── Headings ──────────────────────────────────────────────────────
+                //  Headings 
                 case "h1": EmitHeading(node, sb, depth, 1); break;
                 case "h2": EmitHeading(node, sb, depth, 2); break;
                 case "h3": EmitHeading(node, sb, depth, 3); break;
@@ -324,18 +264,18 @@ namespace RazorRichText.Converters
                 case "h5": EmitHeading(node, sb, depth, 5); break;
                 case "h6": EmitHeading(node, sb, depth, 6); break;
 
-                // ── Paragraph ─────────────────────────────────────────────────────
+                //  Paragraph 
                 case "p":
                     ConvertChildren(node, sb, depth);
                     sb.Append("\n\n");
                     break;
 
-                // ── Line break ────────────────────────────────────────────────────
+                //  Line break 
                 case "br":
                     sb.Append("  \n"); // two trailing spaces = hard line break in Markdown
                     break;
 
-                // ── Inline formatting ─────────────────────────────────────────────
+                //  Inline formatting 
                 case "strong":
                 case "b":
                     sb.Append("**"); ConvertChildren(node, sb, depth); sb.Append("**");
@@ -368,7 +308,7 @@ namespace RazorRichText.Converters
                     sb.Append("^"); ConvertChildren(node, sb, depth); sb.Append("^");
                     break;
 
-                // ── Code ──────────────────────────────────────────────────────────
+                //  Code 
                 case "code":
                     // Check if this is inside <pre> — if so don't add extra backticks
                     if (node.ParentNode?.Name?.ToLowerInvariant() == "pre")
@@ -389,7 +329,7 @@ namespace RazorRichText.Converters
                     sb.Append("\n```\n\n");
                     break;
 
-                // ── Blockquote ────────────────────────────────────────────────────
+                //  Blockquote 
                 case "blockquote":
                     foreach (var line in GetChildrenText(node).Split('\n'))
                     {
@@ -399,12 +339,12 @@ namespace RazorRichText.Converters
                     sb.AppendLine();
                     break;
 
-                // ── Horizontal rule ───────────────────────────────────────────────
+                //  Horizontal rule 
                 case "hr":
                     sb.Append("\n---\n\n");
                     break;
 
-                // ── Anchor ────────────────────────────────────────────────────────
+                //  Anchor 
                 case "a":
                     var href = node.GetAttributeValue("href", "#");
                     var title = node.GetAttributeValue("title", string.Empty);
@@ -414,14 +354,14 @@ namespace RazorRichText.Converters
                     sb.Append($"]({href}{linkTitle})");
                     break;
 
-                // ── Image ─────────────────────────────────────────────────────────
+                //  Image 
                 case "img":
                     var src = node.GetAttributeValue("src", string.Empty);
                     var alt = node.GetAttributeValue("alt", string.Empty);
                     sb.Append($"![{alt}]({src})");
                     break;
 
-                // ── Lists ─────────────────────────────────────────────────────────
+                //  Lists 
                 case "ul":
                     ConvertList(node, sb, depth, ordered: false);
                     break;
@@ -435,12 +375,12 @@ namespace RazorRichText.Converters
                     ConvertChildren(node, sb, depth);
                     break;
 
-                // ── Table ─────────────────────────────────────────────────────────
+                //  Table 
                 case "table":
                     ConvertTable(node, sb);
                     break;
 
-                // ── Figure / figcaption ───────────────────────────────────────────
+                //  Figure / figcaption 
                 case "figure":
                     ConvertChildren(node, sb, depth);
                     sb.AppendLine();
@@ -452,14 +392,14 @@ namespace RazorRichText.Converters
                     sb.Append("*\n");
                     break;
 
-                // ── Default: recurse into children ────────────────────────────────
+                //  Default: recurse into children 
                 default:
                     ConvertChildren(node, sb, depth);
                     break;
             }
         }
 
-        // ── Helpers for markdown conversion ──────────────────────────────────────
+        //  Helpers for markdown conversion 
 
         private static void EmitHeading(HtmlNode node, StringBuilder sb, int depth, int level)
         {
@@ -532,7 +472,7 @@ namespace RazorRichText.Converters
             return sb.ToString();
         }
 
-        // ─── Private: plain text → HTML ───────────────────────────────────────────
+        //  Private: plain text → HTML 
 
         /// <summary>
         /// Wraps plain text in <c>&lt;p&gt;</c> tags, splitting on blank lines.
@@ -564,7 +504,7 @@ namespace RazorRichText.Converters
             return sb.ToString();
         }
 
-        // ─── Private: result factories ────────────────────────────────────────────
+        //  Private: result factories 
 
         private static ConversionResult Ok(string content, ContentFormat format) =>
             new() { Content = content, Format = format, Success = true };
