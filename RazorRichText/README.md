@@ -1,6 +1,6 @@
 # RazorRichText
 
-A full-featured, drop-in rich text editor for **ASP.NET Core MVC Razor views**.  
+A full-featured, drop-in rich text editor for **ASP.NET Core MVC and Blazor Razor views**.  
 Built on [Quill.js](https://quilljs.com) with automatic HTML sanitization, content conversion, model binding, and three visual themes — all configurable with a single NuGet package.
 
 ![RazorRichText Editor in action](image.png)
