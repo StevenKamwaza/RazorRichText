@@ -40,6 +40,7 @@ using RazorRichText.Converters;
 using RazorRichText.Helpers;
 using RazorRichText.Sanitizers;
 using RazorRichText.Services;
+using RazorRichText.Snippets;
 
 namespace RazorRichText.Extensions
 {
@@ -263,14 +264,12 @@ namespace RazorRichText.Extensions
             // Render engine — stateless, singleton is optimal
             services.TryAddSingleton<IEditorRenderService, QuillEditorRenderService>();
 
-            // Sanitizer — transient to avoid event-handler leakage
-            services.TryAddTransient<IHtmlSanitizerService, HtmlSanitizerService>();
-
-            // Content converter — stateless, transient is fine
-            services.TryAddTransient<IContentConverter, ContentConverter>();
+            services.TryAddSingleton<IHtmlSanitizerService, HtmlSanitizerService>();
+            services.TryAddSingleton<IContentConverter, ContentConverter>();
 
             // TagHelper — transient, one instance per element in the view
             services.TryAddTransient<RichTextEditorTagHelper>();
+            services.TryAddSingleton<IRichTextSnippetProvider, DefaultRichTextSnippetProvider>();
         }
     }
 }

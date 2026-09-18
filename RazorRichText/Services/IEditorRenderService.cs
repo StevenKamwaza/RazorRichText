@@ -21,7 +21,7 @@ namespace RazorRichText.Services
         /// <summary>Renders the full editor widget HTML for the given options.</summary>
         /// <param name="options">Per-instance editor configuration.</param>
         /// <param name="viewContext">Current view context.</param>
-        string Render(RichTextEditorOptions options, ViewContext viewContext);
+        string Render(RichTextEditorOptions options, ViewContext? viewContext = null);
 
         /// <summary>
         /// Renders the Quill CSS &lt;link&gt; and JS &lt;script&gt; asset tags.

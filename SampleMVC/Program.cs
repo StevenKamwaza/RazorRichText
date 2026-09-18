@@ -1,35 +1,38 @@
 using RazorRichText.Extensions;
+using RazorRichText.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorRichText(opts =>
 {
-    opts.DefaultHeight = 350;
-    opts.AutoIncludeScripts = true;
+    opts.DefaultHeight = 420;
+    opts.AutoIncludeScripts = false;
+    opts.UseEmbeddedAssets = true;
+    opts.DefaultPreset = ToolbarPreset.Full;
+    opts.DefaultToolbarStyle = ToolbarStyle.Standard;
+    opts.DefaultAppearance = EditorAppearance.Themed;
+    opts.DefaultPlaceholder = "Start writing…";
 });
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
 app.UseAuthorization();
 
 app.MapStaticAssets();
+app.MapRazorRichTextAssets();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

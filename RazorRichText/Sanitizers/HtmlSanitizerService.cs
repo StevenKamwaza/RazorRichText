@@ -30,6 +30,8 @@ namespace RazorRichText.Sanitizers
             RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         private readonly RichTextGlobalOptions _options;
+        private readonly HtmlSanitizer _cachedSanitizer;
+        private readonly object _cacheLock = new();
 
         /// <summary>
         /// Initialises the service with application-wide options.
@@ -38,6 +40,7 @@ namespace RazorRichText.Sanitizers
         public HtmlSanitizerService(IOptions<RichTextGlobalOptions> options)
         {
             _options = options.Value;
+            _cachedSanitizer = BuildSanitizer(_options.AllowedTags, _options.AllowedAttributes, changes: null);
         }
 
         /// <inheritdoc />
@@ -55,12 +58,21 @@ namespace RazorRichText.Sanitizers
                 return new SanitizeResult { Html = string.Empty, WasModified = false };
 
             var changes = new List<string>();
+            var useCache = allowedTags is null && allowedAttributes is null;
+            var sanitizer = useCache
+                ? _cachedSanitizer
+                : BuildSanitizer(allowedTags, allowedAttributes, changes);
 
-            // Build a Ganss sanitizer configured with our allow-lists
-            var sanitizer = BuildSanitizer(allowedTags, allowedAttributes, changes);
-
-            // Run Ganss sanitization
-            var sanitized = sanitizer.Sanitize(html);
+            string sanitized;
+            if (useCache)
+            {
+                lock (_cacheLock)
+                    sanitized = sanitizer.Sanitize(html);
+            }
+            else
+            {
+                sanitized = sanitizer.Sanitize(html);
+            }
 
             // Optional: strip MS Word artefacts from pasted content
             if (_options.CleanPasteFromWord)
@@ -94,6 +106,19 @@ namespace RazorRichText.Sanitizers
             return !result.WasModified;
         }
 
+        /// <inheritdoc />
+        public SanitizeResult SanitizeEmail(string? html)
+        {
+            var tags = new[]
+            {
+                "p", "br", "div", "span", "strong", "b", "em", "i", "u", "s",
+                "a", "ul", "ol", "li", "h1", "h2", "h3", "h4", "img", "table",
+                "tr", "td", "th", "thead", "tbody", "blockquote", "hr"
+            };
+            var attrs = new[] { "href", "src", "alt", "title", "width", "height", "style", "align" };
+            return Sanitize(html, tags, attrs);
+        }
+
         //  Private helpers 
 
         /// <summary>
@@ -103,7 +128,7 @@ namespace RazorRichText.Sanitizers
         private HtmlSanitizer BuildSanitizer(
             IEnumerable<string>? allowedTagsOverride,
             IEnumerable<string>? allowedAttributesOverride,
-            List<string> changes)
+            List<string>? changes)
         {
             var sanitizer = new HtmlSanitizer();
 
@@ -134,20 +159,15 @@ namespace RazorRichText.Sanitizers
 
             //  Change-tracking event handlers 
             // These fire when Ganss removes a disallowed tag or attribute
-            sanitizer.RemovingTag += (_, e) =>
+            if (changes is not null)
             {
-                changes.Add($"Removed disallowed tag: <{e.Tag.TagName}>");
-            };
-
-            sanitizer.RemovingAttribute += (_, e) =>
-            {
-                changes.Add($"Removed disallowed attribute '{e.Attribute.Name}' from <{e.Tag.TagName}>");
-            };
-
-            sanitizer.RemovingStyle += (_, e) =>
-            {
-                changes.Add($"Removed disallowed CSS property '{e.Style.Name}' from <{e.Tag.TagName}>");
-            };
+                sanitizer.RemovingTag += (_, e) =>
+                    changes.Add($"Removed disallowed tag: <{e.Tag.TagName}>");
+                sanitizer.RemovingAttribute += (_, e) =>
+                    changes.Add($"Removed disallowed attribute '{e.Attribute.Name}' from <{e.Tag.TagName}>");
+                sanitizer.RemovingStyle += (_, e) =>
+                    changes.Add($"Removed disallowed CSS property '{e.Style.Name}' from <{e.Tag.TagName}>");
+            }
 
             return sanitizer;
         }

@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 using HtmlAgilityPack;
 
 namespace RazorRichText.Models
@@ -18,7 +19,7 @@ namespace RazorRichText.Models
     /// </example>
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter,
         AllowMultiple = false)]
-    public sealed class RequiredRichTextAttribute : ValidationAttribute
+    public sealed class RequiredRichTextAttribute : ValidationAttribute, IClientModelValidator
     {
         /// <summary>
         /// Initialises a new instance with the default error message template.
@@ -44,6 +45,12 @@ namespace RazorRichText.Models
                 return new ValidationResult(FormatErrorMessage(validationContext.DisplayName));
 
             return ValidationResult.Success;
+        }
+
+        public void AddValidation(ClientModelValidationContext context)
+        {
+            context.Attributes["data-val"] = "true";
+            context.Attributes["data-val-requiredrichtext"] = FormatErrorMessage(context.ModelMetadata.GetDisplayName());
         }
 
         //  Helpers 

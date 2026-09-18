@@ -1,13 +1,75 @@
 ﻿@model TestViewModel
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Studio";
 }
 
-<form method="post">
-    @Html.AntiForgeryToken()
-    <rich-text-editor asp-for="Content" rte-toolbar-groups="ToolbarGroups.All" />
+<section class="hero">
+    <p class="kicker">Playground</p>
+    <h1>Write like the host app already has an editor.</h1>
+    <p class="lede">TagHelper, sanitised model binding, slash commands, and a toolbar that can disappear into your design system. This page is the live test harness for the NuGet package.</p>
+    <ul class="chips">
+        <li>Slash <kbd>/</kbd></li>
+        <li>Markdown shortcuts</li>
+        <li>Autosave</li>
+        <li>Find &amp; replace</li>
+        <li>Ghost / Plain / Themed</li>
+    </ul>
+</section>
 
-    <button type="submit" class="btn btn-primary">Submit</button>
+@if (Model.Saved)
+{
+    <p class="toast" role="status">Draft saved. Preview is below the editors.</p>
+}
+
+<form method="post" class="studio">
+    @Html.AntiForgeryToken()
+
+    <article class="panel">
+        <header class="panel-head">
+            <div>
+                <h2>Article</h2>
+                <p>Full preset, standard toolbar. Submit to round-trip sanitised HTML.</p>
+            </div>
+            <button type="submit" class="btn">Save draft</button>
+        </header>
+        <label asp-for="Content" class="sr-only"></label>
+        <rich-text-editor asp-for="Content"
+                          rte-preset="@ToolbarPreset.Full"
+                          rte-toolbar="@ToolbarStyle.Standard"
+                          rte-appearance="@EditorAppearance.Themed"
+                          rte-height="420"
+                          rte-autosave="true"
+                          rte-autosave-interval="2000"
+                          rte-placeholder="Type / for commands, or just write." />
+        <span asp-validation-for="Content" class="err"></span>
+    </article>
+
+    <article class="panel panel-soft">
+        <header class="panel-head">
+            <div>
+                <h2>Margin note</h2>
+                <p>Ghost appearance — chrome only when focused. Good for comments.</p>
+            </div>
+        </header>
+        <rich-text-editor asp-for="Note"
+                          rte-preset="@ToolbarPreset.Comment"
+                          rte-toolbar="@ToolbarStyle.Slash"
+                          rte-appearance="@EditorAppearance.Ghost"
+                          rte-height="160"
+                          rte-status-bar="false"
+                          rte-placeholder="A thought in the margin…" />
+    </article>
 </form>
 
-
+@if (!string.IsNullOrWhiteSpace(Model.Content) && Model.Saved)
+{
+    <section class="panel preview">
+        <header class="panel-head">
+            <div>
+                <h2>Rendered HTML</h2>
+                <p>Same payload after POST, with a table of contents.</p>
+            </div>
+        </header>
+        @Html.RichTextDisplay(Model.Content, cssClass: "prose", showToc: true, printFriendly: true)
+    </section>
+}

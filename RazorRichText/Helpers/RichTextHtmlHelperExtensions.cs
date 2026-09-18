@@ -167,22 +167,39 @@ namespace RazorRichText.Helpers
         public static IHtmlContent RichTextDisplay(
             this IHtmlHelper html,
             string? htmlContent,
-            string? cssClass = null)
+            string? cssClass = null,
+            bool showToc = false,
+            bool printFriendly = false)
         {
             ArgumentNullException.ThrowIfNull(html);
-
-            // Treat null as empty — never render null into the DOM
             var content = htmlContent ?? string.Empty;
-
-            // Build the CSS class attribute — always include the base class
             var cls = string.IsNullOrWhiteSpace(cssClass)
                 ? "rte-display"
                 : $"rte-display {cssClass.Trim()}";
+            if (printFriendly) cls += " rte-display-print";
 
-            // The content is intentionally not re-encoded here because it is expected
-            // to be pre-sanitised HTML. If you need to display user-input as plain text,
-            // use @Html.Encode() before passing it to this method.
-            return new HtmlString($"""<div class="{cls}">{content}</div>""");
+            if (!showToc)
+                return new HtmlString($"""<div class="{cls}">{content}</div>""");
+
+            var toc = BuildToc(content);
+            return new HtmlString($"""<nav class="rte-toc" aria-label="Contents">{toc}</nav><div class="{cls}">{content}</div>""");
+        }
+
+        private static string BuildToc(string html)
+        {
+            var doc = new HtmlAgilityPack.HtmlDocument();
+            doc.LoadHtml(html);
+            var headings = doc.DocumentNode.SelectNodes("//h1|//h2|//h3|//h4");
+            if (headings is null) return "";
+            var sb = new StringBuilder();
+            sb.Append("<ol>");
+            foreach (var h in headings)
+            {
+                var text = HtmlAgilityPack.HtmlEntity.DeEntitize(h.InnerText);
+                sb.Append("<li>").Append(System.Net.WebUtility.HtmlEncode(text)).Append("</li>");
+            }
+            sb.Append("</ol>");
+            return sb.ToString();
         }
 
         //  Page asset rendering 

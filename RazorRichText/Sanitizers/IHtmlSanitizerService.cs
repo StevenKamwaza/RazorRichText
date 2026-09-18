@@ -62,6 +62,8 @@ namespace RazorRichText.Sanitizers
         /// </summary>
         /// <param name="html">HTML string to test.</param>
         bool IsSafe(string? html);
+
+        SanitizeResult SanitizeEmail(string? html);
     }
 
 }

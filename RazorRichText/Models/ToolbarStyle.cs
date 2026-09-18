@@ -22,7 +22,10 @@
         /// No toolbar is rendered. Content can still be changed programmatically via
         /// the exposed Quill instance (<c>window.__rte[editorId]</c>) or keyboard shortcuts.
         /// </summary>
-        None
+        None,
+
+        /// <summary>Slash command menu plus a compact selection bubble. Default modern chrome.</summary>
+        Slash
     }
 
 }

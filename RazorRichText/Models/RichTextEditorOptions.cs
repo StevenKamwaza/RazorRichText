@@ -181,6 +181,42 @@
         /// </summary>
         public string? OnReadyCallback { get; set; }
 
+        /// <summary>When true, the toolbar stays visible while the editor surface scrolls.</summary>
+        public bool StickyToolbar { get; set; } = true;
+
+        /// <summary>Shows a status bar with word count, characters, and reading time.</summary>
+        public bool ShowStatusBar { get; set; } = true;
+
+        public EditorAppearance Appearance { get; set; } = EditorAppearance.Themed;
+
+        public EditorDensity Density { get; set; } = EditorDensity.Comfortable;
+
+        public ToolbarPreset Preset { get; set; } = ToolbarPreset.Blog;
+
+        public bool FollowColorScheme { get; set; } = true;
+
+        public string? BorderRadius { get; set; }
+
+        public EditorModules EnabledModules { get; set; } = EditorModules.Tables | EditorModules.Mentions | EditorModules.Snippets;
+
+        public IDictionary<string, string>? CssVariableOverrides { get; set; }
+
+        public string? MentionUrl { get; set; }
+
+        public string? AiUrl { get; set; }
+
+        public string? CollabUrl { get; set; }
+
+        public SanitizeProfile SanitizeProfile { get; set; } = SanitizeProfile.Default;
+
+        public bool MarkdownShortcuts { get; set; } = true;
+
+        public bool SlashMenu { get; set; } = true;
+
+        public bool ImageResize { get; set; } = true;
+
+        public bool DirectionRtl { get; set; } = false;
+
         //  Sanitization overrides 
 
         /// <summary>

@@ -195,6 +195,36 @@ namespace RazorRichText.Helpers
         [HtmlAttributeName("rte-onready")]
         public string? OnReadyCallback { get; set; }
 
+        [HtmlAttributeName("rte-sticky-toolbar")]
+        public bool? StickyToolbar { get; set; }
+
+        [HtmlAttributeName("rte-status-bar")]
+        public bool? ShowStatusBar { get; set; }
+
+        [HtmlAttributeName("rte-appearance")]
+        public EditorAppearance? Appearance { get; set; }
+
+        [HtmlAttributeName("rte-density")]
+        public EditorDensity? Density { get; set; }
+
+        [HtmlAttributeName("rte-preset")]
+        public ToolbarPreset? Preset { get; set; }
+
+        [HtmlAttributeName("rte-mention-url")]
+        public string? MentionUrl { get; set; }
+
+        [HtmlAttributeName("rte-ai-url")]
+        public string? AiUrl { get; set; }
+
+        [HtmlAttributeName("rte-collab-url")]
+        public string? CollabUrl { get; set; }
+
+        [HtmlAttributeName("rte-rtl")]
+        public bool? DirectionRtl { get; set; }
+
+        [HtmlAttributeName("rte-radius")]
+        public string? BorderRadius { get; set; }
+
         //  Miscellaneous 
 
         /// <summary>
@@ -305,9 +335,25 @@ namespace RazorRichText.Helpers
                 // Callbacks
                 OnChangeCallback = OnChangeCallback,
                 OnReadyCallback = OnReadyCallback,
+                StickyToolbar = StickyToolbar ?? true,
+                ShowStatusBar = ShowStatusBar ?? true,
+                Appearance = Appearance ?? _globalOptions.DefaultAppearance,
+                Density = Density ?? _globalOptions.DefaultDensity,
+                Preset = Preset ?? _globalOptions.DefaultPreset,
+                FollowColorScheme = _globalOptions.FollowColorScheme,
+                EnabledModules = _globalOptions.EnabledModules,
+                MentionUrl = MentionUrl,
+                AiUrl = AiUrl,
+                CollabUrl = CollabUrl,
+                DirectionRtl = DirectionRtl ?? (Locale?.StartsWith("ar", StringComparison.OrdinalIgnoreCase) == true
+                    || Locale?.StartsWith("he", StringComparison.OrdinalIgnoreCase) == true),
+                BorderRadius = BorderRadius,
+                MarkdownShortcuts = _globalOptions.MarkdownShortcuts,
+                SlashMenu = true,
+                ImageResize = true,
 
                 // Misc
-                Locale = Locale ?? "en"
+                Locale = Locale ?? "en",
             };
         }
 

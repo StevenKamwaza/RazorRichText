@@ -66,6 +66,22 @@
         /// <summary>Character/word count display in the toolbar right-hand side.</summary>
         WordCount = 1 << 15,
 
+        /// <summary>Font size dropdown (12–32px).</summary>
+        FontSize = 1 << 16,
+
+        /// <summary>Font family dropdown (sans, serif, monospace).</summary>
+        FontFamily = 1 << 17,
+
+        /// <summary>Insert video URL embed (Quill video blot).</summary>
+        Video = 1 << 18,
+
+        /// <summary>Find / replace bar.</summary>
+        FindReplace = 1 << 19,
+
+        Tables = 1 << 20,
+
+        Mentions = 1 << 21,
+
         /// <summary>
         /// Convenience constant that enables every available toolbar group.
         /// Equivalent to OR-ing every individual flag together.

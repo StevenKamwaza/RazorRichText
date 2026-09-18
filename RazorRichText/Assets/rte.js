@@ -279,6 +279,7 @@
           }
           findBtn.addEventListener('click', function () {
             findBar.classList.toggle('rte-open');
+            findBar.hidden = !findBar.classList.contains('rte-open');
             if (findBar.classList.contains('rte-open')) findInput.focus();
           });
           findBar.querySelector('.rte-find-next').addEventListener('click', nextMatch);
@@ -292,10 +293,11 @@
           });
           findBar.querySelector('.rte-find-close').addEventListener('click', function () {
             findBar.classList.remove('rte-open');
+            findBar.hidden = true;
           });
           findInput.addEventListener('keydown', function (e) {
             if (e.key === 'Enter') { e.preventDefault(); nextMatch(); }
-            if (e.key === 'Escape') findBar.classList.remove('rte-open');
+            if (e.key === 'Escape') { findBar.classList.remove('rte-open'); findBar.hidden = true; }
           });
         }
       }

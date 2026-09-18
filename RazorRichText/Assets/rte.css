@@ -93,11 +93,16 @@
   background: var(--rte-bg); color: var(--rte-text); outline: none;
 }
 .rte-findbar {
-  display: none; gap: 8px; align-items: center; flex-wrap: wrap;
-  padding: 8px 12px; border-bottom: 1px solid var(--rte-border);
+  display: none;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rte-border);
   background: var(--rte-toolbar-bg);
 }
-.rte-findbar.rte-open { display: flex; }
+.rte-findbar:not(.rte-open) { display: none !important; }
+.rte-findbar.rte-open { display: flex !important; }
 .rte-findbar input {
   flex: 1; min-width: 140px; border: 1px solid var(--rte-border);
   border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 13px;
