@@ -40,8 +40,8 @@ Built on [Quill.js](https://quilljs.com) with automatic HTML sanitization, conte
 
 | Requirement | Version |
 |---|---|
-| .NET | 8.0 or later |
-| ASP.NET Core MVC | 8.0 or later |
+| .NET | 8.0, 10.0, or 11.0 |
+| ASP.NET Core MVC / Razor Pages | 8.0 or later |
 | Browser | Any modern browser (Chrome, Edge, Firefox, Safari) |
 
 ---

@@ -1,19 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>10.0.1</Version>
+    <Version>11.0.0</Version>
     <Authors>Steven Kamwaza</Authors>
     <PackageId>RazorRichText</PackageId>
-    <Description>A full-featured, drop-in rich text editor for ASP.NET Core Razor views based on Quill.js with automatic HTML sanitization</Description>
+    <Title>RazorRichText - Rich Text Editor for ASP.NET Core</Title>
+    <Description>Rich text editor (WYSIWYG HTML editor) for ASP.NET Core MVC and Razor Pages. A drop-in editor for Razor views, built on Quill.js, with automatic HTML sanitization. Supports .NET 8, 10 and 11.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/StevenKamwaza/RazorRichText</RepositoryUrl>
     <PackageProjectUrl>https://github.com/StevenKamwaza/RazorRichText</PackageProjectUrl>
-    <PackageTags>asp.net;aspnetcore;mvc;razor;richtext;wysiwyg;quill;editor</PackageTags>
+    <PackageTags>rich-text-editor;richtext;wysiwyg;html-editor;text-editor;aspnetcore;asp.net-core;mvc;razor;razor-pages;quill;quilljs;html-sanitizer</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>logo.png</PackageIcon>
+    <IsPackable>true</IsPackable>
   </PropertyGroup>
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net11.0;net10.0;net8.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
@@ -24,13 +26,8 @@
 
   <ItemGroup>
     <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
-    <PackageReference Include="HtmlSanitizer" Version="9.0.892" />
+    <PackageReference Include="HtmlSanitizer" Version="11.0.88" />
     <PackageReference Include="Markdig" Version="1.2.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.TagHelpers" Version="2.3.11" />
-    <PackageReference Include="Microsoft.AspNetCore.Razor" Version="2.3.0" />
-    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.9" />
-    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.9" />
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.9" />
   </ItemGroup>
 
   <ItemGroup>
