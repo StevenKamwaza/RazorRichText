@@ -1,25 +1,28 @@
-# RazorRichText 1.3.0
+# RazorRichText 11.0.0
 
-Released 18 September 2026.
+Released 13 December 2026.
 
 ## Highlights
 
-- NuGet package icon (`logo.png`)
-- Modern editor chrome: slash commands, selection bubble, Ghost / Plain / Themed appearances
-- Full toolbar preset, find & replace (hidden until opened), status bar, autosave
-- Tables, image resize, drag-and-drop upload, markdown-as-you-type
-- Self-hosted hashed assets via `MapRazorRichTextAssets()`
-- Optional modules: @mentions, snippets, AI rewrite URL, SignalR collab hub, email sanitizer profile
-- Blazor `<RichTextEditor @bind-Value="…" />`
-- SampleMVC studio playground for local testing
+- Multi-targets **.NET 8**, **.NET 10**, and **.NET 11** in one NuGet package
+- Package metadata refreshed (title, description, discoverability tags)
+- Publish workflow installs SDKs 8/10/11 and versions the package from the git tag
+- SampleMVC updated to .NET 11
+- HtmlSanitizer upgraded to **11.0.88** (addresses GHSA-464h-4j8h-q5mf)
 
 ## Breaking / setup
 
-- Call `app.MapRazorRichTextAssets()` if you use embedded CSS/JS (`UseEmbeddedAssets`, on by default).
-- Default toolbar style is slash-first; use `ToolbarPreset.Full` and `ToolbarStyle.Standard` for a classic ribbon.
+- No API breaking changes expected for typical MVC / Razor Pages consumers
+- Consumers should use a TFM of `net8.0`, `net10.0`, or `net11.0`
+- Continue calling `app.MapRazorRichTextAssets()` when using embedded CSS/JS (`UseEmbeddedAssets`, on by default)
+
+## Cleanup
+
+- Removed obsolete AspNetCore NuGet package references in favor of `Microsoft.AspNetCore.App` framework reference
+- Removed unused `Models` draft project from the repository
 
 ## Install
 
 ```bash
-dotnet add package RazorRichText --version 1.3.0
+dotnet add package RazorRichText --version 11.0.0
 ```
